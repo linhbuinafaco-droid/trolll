@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Troll Scan Khuôn Mặt 😈</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: black;
+      color: white;
+    }
+
+    .container {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    #start { background: #00ffcc; }
+
+    video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .scan-line {
+      position: absolute;
+      width: 100%;
+      height: 4px;
+      background: red;
+      animation: scan 2s linear infinite;
+    }
+
+    @keyframes scan {
+      0% { top: 0; }
+      100% { top: 100%; }
+    }
+
+    .overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: rgba(0,0,0,0.4);
+    }
+
+    .text {
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    .progress {
+      width: 300px;
+      height: 10px;
+      background: #333;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: #00ffcc;
+      transition: width 0.3s;
+    }
+
+    .result {
+      font-size: 40px;
+      color: red;
+      display: none;
+      animation: glitch 0.2s infinite;
+    }
+
+    @keyframes glitch {
+      0% { transform: translate(2px, -2px); }
+      50% { transform: translate(-2px, 2px); }
+      100% { transform: translate(2px, 2px); }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container" id="startScreen">
+  <h1>Bấm để kiểm tra tình yêu 😏</h1>
+  <button id="start">Bắt đầu</button>
+</div>
+
+<video id="camera" autoplay playsinline></video>
+
+<div class="overlay" id="scanUI" style="display:none;">
+  <div class="scan-line"></div>
+  <div class="text" id="scanText">Đang quét khuôn mặt...</div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="result" id="result">PHÁT HIỆN: NGƯỜI YÊU ANH 😈</div>
+</div>
+
+<script>
+  const startBtn = document.getElementById('start');
+  const video = document.getElementById('camera');
+  const scanUI = document.getElementById('scanUI');
+  const bar = document.getElementById('bar');
+  const result = document.getElementById('result');
+  const scanText = document.getElementById('scanText');
+
+  startBtn.onclick = async () => {
+    document.getElementById('startScreen').style.display = 'none';
+    scanUI.style.display = 'flex';
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      video.srcObject = stream;
+    } catch (e) {
+      alert('Không bật được camera 😢');
+    }
+
+    let progress = 0;
+
+    const interval = setInterval(() => {
+      progress += Math.random() * 15;
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(interval);
+
+        scanText.innerText = 'Đang phân tích dữ liệu...';
+
+        setTimeout(() => {
+          result.style.display = 'block';
+          scanText.innerText = 'Kết quả:';
+
+          // rung nhẹ
+          setInterval(() => {
+            document.body.style.transform = `translate(${Math.random()*10}px, ${Math.random()*10}px)`;
+          }, 50);
+
+        }, 1500);
+      }
+      bar.style.width = progress + '%';
+    }, 300);
+  };
+</script>
+
+</body>
+</html>
